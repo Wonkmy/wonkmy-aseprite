@@ -4,8 +4,6 @@ setlocal
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 
-set "ASEPRITE_REPO=https://github.com/aseprite/aseprite.git"
-set "ASEPRITE_REF=main"
 set "SKIA_URL=https://github.com/aseprite/skia/releases/download/m124-08a5439a6b/Skia-Windows-Release-x64.zip"
 set "NINJA_URL=https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-win.zip"
 
@@ -30,23 +28,8 @@ if errorlevel 1 (
 if not exist "%DEPS%" mkdir "%DEPS%"
 if not exist "%DOWNLOADS%" mkdir "%DOWNLOADS%"
 
-if not exist "%SRC%\.git" (
-  if not exist "%ROOT%\_src" mkdir "%ROOT%\_src"
-  git clone --recursive "%ASEPRITE_REPO%" "%SRC%"
-  if errorlevel 1 exit /b %errorlevel%
-) else (
-  git -C "%SRC%" fetch --all --prune
-  if errorlevel 1 exit /b %errorlevel%
-  git -C "%SRC%" submodule update --init --recursive
-  if errorlevel 1 exit /b %errorlevel%
-)
-
-if not "%ASEPRITE_REF%"=="main" (
-  git -C "%SRC%" checkout "%ASEPRITE_REF%"
-  if errorlevel 1 exit /b %errorlevel%
-  git -C "%SRC%" submodule update --init --recursive
-  if errorlevel 1 exit /b %errorlevel%
-)
+git submodule update --init --recursive "%SRC%"
+if errorlevel 1 exit /b %errorlevel%
 
 if not exist "%DOWNLOADS%\Skia-Windows-Release-x64.zip" (
   powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri '%SKIA_URL%' -OutFile '%DOWNLOADS%\Skia-Windows-Release-x64.zip'"

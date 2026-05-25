@@ -2,7 +2,7 @@
 
 This repository is a lightweight Windows workspace for building and modifying Aseprite.
 
-It intentionally does not commit downloaded dependencies, build outputs, or the cloned Aseprite source tree. Run `setup.bat` after cloning to recreate the local workspace.
+The Aseprite source tree is tracked as a Git submodule at `_src\aseprite`, pointing to `Wonkmy/aseprite`. Build outputs and downloaded binary dependencies are intentionally not committed.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ setup.bat
 
 This creates:
 
-- `_src\aseprite` - Aseprite source clone with submodules
+- `_src\aseprite` - Aseprite source submodule with its own nested submodules
 - `_deps\skia` - Aseprite Skia m124 Windows x64 package
 - `_deps\ninja` - Local Ninja executable
 - `_downloads` - Download cache
@@ -72,4 +72,22 @@ For Microsoft C/C++ extension, set:
 
 ## Versioning Note
 
-`_src\aseprite` is ignored by this wrapper repository because it is a full upstream source clone and can be large. If you want to version your Aseprite source modifications, point `_src\aseprite` to your own Aseprite fork and commit changes inside that nested repository.
+`_src\aseprite` is a separate Git repository, tracked by this wrapper as a submodule. Source changes must be committed inside `_src\aseprite` first:
+
+```bat
+cd _src\aseprite
+git add .
+git commit -m "Describe Aseprite source change"
+git push
+```
+
+Then commit the updated submodule pointer in this outer workspace:
+
+```bat
+cd ..\..
+git add _src\aseprite
+git commit -m "Update Aseprite source pointer"
+git push
+```
+
+This keeps every machine on the same Aseprite source revision after clone/setup.
