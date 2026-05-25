@@ -1,0 +1,12 @@
+/_build/
+/_deps/
+/_downloads/
+/_src/
+
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+.vs/
+.vscode/ipch/
+compile_commands.json
